@@ -142,7 +142,7 @@ return(
 {!user && (
 <div className="flex items-center justify-center min-h-screen p-4 bg-gradient-to-br from-zinc-900 to-black">
 <div className="bg-zinc-900 p-8 rounded-[28px] border border-zinc-800 w-full max-w-sm text-center">
-<h2 className="text-2xl font-black bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">JHUMMKATOK V42</h2>
+<h2 className="text-2xl font-black bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">ZIGZAG</h2>
 <p className="text-xs text-zinc-400">15 Rooms • Single Live per Room</p>
 <button onClick={loginGoogle} className="w-full bg-white text-black p-4 rounded-full mt-6 font-bold">Continue with Google</button>
 </div>
