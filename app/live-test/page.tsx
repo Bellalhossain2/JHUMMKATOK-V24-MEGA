@@ -7,15 +7,19 @@ import "@livekit/components-styles";
 export default function LiveTestPage() {
   const [token, setToken] = useState("");
   const [isHost, setIsHost] = useState(false);
-  const [name, setName] = useState(""); 
+  const [name, setName] = useState("");
+  const [roomLink, setRoomLink] = useState(""); 
   
   async function join(host: boolean) {
     setIsHost(host);
+    const roomFromLink = new URLSearchParams(window.location.search).get("room");
+const myRoom = host ? name.trim().toLowerCase().replace(/\s+/g, "-") || "host" : roomFromLink || "zigzag-test";
+if (host) setRoomLink(window.location.origin + "/live-test?room=" + myRoom); 
     const res = await fetch("/api/livekit-token", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        room: "zigzag-test",
+        room: myRoom,
         identity: (host ? "host-" : "viewer-") + Math.random().toString(36).slice(2, 8),
         name: name.trim() || (host ? "Host" : "Viewer"),
         isHost: host,
@@ -37,6 +41,7 @@ export default function LiveTestPage() {
 
   return (
     <div style={{ height: "100vh" }}>
+      {roomLink && <div style={{ padding: 10 }}>Share link: {roomLink}</div>} 
       <LiveKitRoom
         token={token}
         serverUrl={process.env.NEXT_PUBLIC_LIVEKIT_URL}
