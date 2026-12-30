@@ -9,6 +9,6 @@ export async function GET() {
     const rooms = await svc.listRooms();
     return Response.json(rooms.map((r) => ({ room: r.name, viewers: r.numParticipants })));
   } catch (e) {
-    return Response.json({ error: String(e) });
+    return Response.json({ error: String(e), url: process.env.NEXT_PUBLIC_LIVEKIT_URL || "EMPTY" }); 
   }
 } 
