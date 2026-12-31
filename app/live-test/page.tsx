@@ -120,6 +120,25 @@ function GiftMenu() {
     <button onClick={() => setOpen(!open)} style={{ position: "absolute", right: 70, bottom: 90, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>🎁</button>
   </>);
 } 
+function FollowBtn() {
+  const room = useRoomContext();
+  const [msg, setMsg] = useState("");
+  const [done, setDone] = useState(false);
+  useDataChannel("follow", (m) => {
+    setMsg(new TextDecoder().decode(m.payload) + " followed you! ❤️");
+    setTimeout(() => setMsg(""), 3000);
+  });
+  function tap() {
+    if (done) return;
+    setDone(true);
+    const name = room.localParticipant.name || "Viewer";
+    room.localParticipant.publishData(new TextEncoder().encode(name), { topic: "follow", reliable: true });
+  }
+  return (<>
+    {msg && <div style={{ position: "absolute", top: "25%", left: 0, right: 0, textAlign: "center", zIndex: 20, color: "white", fontSize: 24, fontWeight: "bold", textShadow: "0 2px 8px black" }}>{msg}</div>}
+    <button onClick={tap} style={{ position: "absolute", right: 14, bottom: 110, zIndex: 10, background: done ? "#555" : "#e91e63", color: "white", border: "none", borderRadius: 999, padding: "12px 16px", fontWeight: "bold" }}>{done ? "Following ✓" : "❤️ Follow"}</button>
+  </>);
+} 
 function LiveBadge() {
   const participants = useParticipants();
   const host = participants.find((p) => p.identity.startsWith("host-"));
@@ -172,6 +191,7 @@ export default function LiveTestPage() {
         <Hearts/>
         <LiveBadge/>
         <GiftMenu/>
+        <FollowBtn/>
         <JoinToast/>
         <RoomAudioRenderer />
         {isHost && <ControlBar />}
