@@ -91,7 +91,7 @@ function JoinToast() {
     if (seen.current === null) { seen.current = ids; return; }
     const joined = participants.find((p) => !seen.current!.includes(p.identity));
     seen.current = ids;
-    if (joined) { setMsg((joined.name || "Viewer") + " joined 👋"); setTimeout(() => setMsg(""), 3000); }
+    if (joined) { setMsg((joined.name || "Viewer") + " joined 👋"); setTimeout(() => setMsg(""), 6000); }
   }, [participants]);
   if (!msg) return null;
   return <div style={{ position: "absolute", top: 52, left: 10, zIndex: 20, background: "rgba(0,0,0,0.65)", color: "white", padding: "7px 14px", borderRadius: 20, fontSize: 14 }}>{msg}</div>;
