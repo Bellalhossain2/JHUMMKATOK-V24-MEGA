@@ -124,19 +124,22 @@ function FollowBtn() {
   const room = useRoomContext();
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState(false);
+  const [count, setCount] = useState(0);
   useDataChannel("follow", (m) => {
     setMsg(new TextDecoder().decode(m.payload) + " followed you! ❤️");
     setTimeout(() => setMsg(""), 3000);
+    setCount((c)=>c+1);
   });
   function tap() {
     if (done) return;
     setDone(true);
+    setCount((c)=>c+1);
     const name = room.localParticipant.name || "Viewer";
     room.localParticipant.publishData(new TextEncoder().encode(name), { topic: "follow", reliable: true });
   }
   return (<>
     {msg && <div style={{ position: "absolute", top: "25%", left: 0, right: 0, textAlign: "center", zIndex: 20, color: "white", fontSize: 24, fontWeight: "bold", textShadow: "0 2px 8px black" }}>{msg}</div>}
-    <button onClick={tap} style={{ position: "absolute", right: 14, top: 110, zIndex: 10, background: done ? "#555" : "#e91e63", color: "white", border: "none", borderRadius: 999, padding: "12px 16px", fontWeight: "bold" }}>{done ? "Following ✓" : "❤️ Follow"}</button>
+    <button onClick={tap} style={{ position: "absolute", right: 14, top: 110, zIndex: 10, background: done ? "#555" : "#e91e63", color: "white", border: "none", borderRadius: 999, padding: "12px 16px", fontWeight: "bold" }}>{done ? "Following ✓"+count : "❤️ Follow"+count}</button>
   </>);
 } 
 function LiveBadge() {
