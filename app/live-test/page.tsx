@@ -135,7 +135,7 @@ function FollowBtn() {
     setDone(!done);
     setCount((c) => c + (done ? -1 : 1)); 
     const name = room.localParticipant.name || "Viewer";
-    room.localParticipant.publishData(new TextEncoder().encode(name + "|" + (done ? -1 : 1)); , { topic: "follow", reliable: true });
+    room.localParticipant.publishData(new TextEncoder().encode(name + "|" + (done ? -1 : 1)), { topic: "follow", reliable: true });
   }
   return (<>
     {msg && <div style={{ position: "absolute", top: "25%", left: 0, right: 0, textAlign: "center", zIndex: 20, color: "white", fontSize: 24, fontWeight: "bold", textShadow: "0 2px 8px black" }}>{msg}</div>}
