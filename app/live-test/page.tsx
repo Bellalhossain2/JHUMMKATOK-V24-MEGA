@@ -95,6 +95,28 @@ function JoinToast() {
   }, [participants]);
   if (!msg) return null;
   return <div style={{ position: "absolute", top: 52, left: 10, zIndex: 20, background: "rgba(0,0,0,0.65)", color: "white", padding: "7px 14px", borderRadius: 20, fontSize: 14 }}>{msg}</div>;
+}
+function GiftMenu() {
+  const room = useRoomContext();
+  const [msg, setMsg] = useState("");
+  const [open, setOpen] = useState(false);
+  function show(text: string) { setMsg(text); setTimeout(() => setMsg(""), 3000); }
+  useDataChannel("gift2", (m) => show(new TextDecoder().decode(m.payload)));
+  function send(emoji: string) {
+    const name = room.localParticipant.name || "Viewer";
+    const text = emoji + "|" + name;
+    show(text); setOpen(false);
+    room.localParticipant.publishData(new TextEncoder().encode(text), { topic: "gift2", reliable: true });
+  }
+  const parts = msg.split("|");
+  const gifts = ["🌹","🚗","👑","🎁","💎","🚀","🏰","🦁","🔥","💖","🕊️","🍰","🎂","🎈","🎉","🎊","💐","😀","😜","😧","🤣","😭","😢","💔","😿","🏍️","💍","🎯","🤳","📱","🎓","💸","🤑","🐎"];
+  return (<>
+    {msg && <div style={{ position: "absolute", top: "35%", left: 0, right: 0, textAlign: "center", zIndex: 20, fontSize: 90 }}>{parts[0]}<div style={{ fontSize: 20, color: "white", fontWeight: "bold", textShadow: "0 2px 8px black" }}>{parts[1]} sent a gift!</div></div>}
+    {open && <div style={{ position: "absolute", right: 14, bottom: 150, zIndex: 20, background: "rgba(0,0,0,0.85)", borderRadius: 16, padding: 12, display: "grid", gridTemplateColumns: "repeat(5, 52px)", gap: 8 }}>
+      {gifts.map((g) => <button key={g} onClick={() => send(g)} style={{ fontSize: 34, background: "rgba(255,255,255,0.12)", border: "none", borderRadius: 12, height: 52 }}>{g}</button>)}
+    </div>}
+    <button onClick={() => setOpen(!open)} style={{ position: "absolute", right: 70, bottom: 90, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>🎁</button>
+  </>);
 } 
 function LiveBadge() {
   const participants = useParticipants();
@@ -147,7 +169,7 @@ export default function LiveTestPage() {
         <TopBar/>
         <Hearts/>
         <LiveBadge/>
-        <Gift/>
+        <GiftMenu/>
         <JoinToast/>
         <RoomAudioRenderer />
         {isHost && <ControlBar />}
