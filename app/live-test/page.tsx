@@ -100,7 +100,8 @@ function GiftMenu() {
   const room = useRoomContext();
   const [msg, setMsg] = useState("");
   const [open, setOpen] = useState(false);
-  function show(text: string) { setMsg(text); setTimeout(() => setMsg(""), 3000); }
+   const [count, setCount] = useState(0); 
+  function show(text: string) { setMsg(text); setCount((c)=>c+1); setTimeout(() => setMsg(""), 3000); }
   useDataChannel("gift2", (m) => show(new TextDecoder().decode(m.payload)));
   function send(emoji: string) {
     const name = room.localParticipant.name || "Viewer";
@@ -111,6 +112,7 @@ function GiftMenu() {
   const parts = msg.split("|");
   const gifts = ["🌹","🚗","👑","🎁","💎","🚀","🏰","🦁","🔥","💖","🕊️","🍰","🎂","🎈","🎉","🎊","💐","😀","😜","😧","🤣","😭","😢","💔","😿","🏍️","💍","🎯","🤳","📱","🎓","💸","🤑","🐎"];
   return (<>
+        {count > 0 && <div style={{ position: "absolute", left: 14, top: 110, zIndex: 20, background: "rgba(0,0,0,0.6)", color: "white", borderRadius: 999, padding: "6px 14px", fontWeight: "bold" }}>🎁 x {count}</div>} 
     {msg && <div style={{ position: "absolute", top: "35%", left: 0, right: 0, textAlign: "center", zIndex: 20, fontSize: 90 }}>{parts[0]}<div style={{ fontSize: 20, color: "white", fontWeight: "bold", textShadow: "0 2px 8px black" }}>{parts[1]} sent a gift!</div></div>}
     {open && <div style={{ position: "absolute", right: 14, bottom: 150, zIndex: 20, background: "rgba(0,0,0,0.85)", borderRadius: 16, padding: 12, display: "grid", gridTemplateColumns: "repeat(5, 52px)", gap: 8 }}>
       {gifts.map((g) => <button key={g} onClick={() => send(g)} style={{ fontSize: 34, background: "rgba(255,255,255,0.12)", border: "none", borderRadius: 12, height: 52 }}>{g}</button>)}
