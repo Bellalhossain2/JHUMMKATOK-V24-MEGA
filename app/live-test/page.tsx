@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { LiveKitRoom, RoomAudioRenderer, useTracks, ParticipantTile, ControlBar, useChat,useParticipants,useRoomContext } from "@livekit/components-react";
+import { LiveKitRoom, RoomAudioRenderer, useTracks, ParticipantTile, ControlBar, useChat,useParticipants,useRoomContext,useDataChannel } from "@livekit/components-react";
 import "@livekit/components-styles";
 import { Track } from "livekit-client";
 
@@ -42,6 +42,29 @@ function TopBar() {
       <span style={{ background: "rgba(0,0,0,0.6)", color: "white", padding: "6px 12px", borderRadius: 20, fontSize: 14 }}>👁 {participants.length} watching</span>
       <button onClick={() => room.disconnect()} style={{ background: "red", color: "white", padding: "6px 14px", borderRadius: 20, border: "none" }}>Leave</button>
     </div>
+  );
+} 
+function Hearts() {
+  const room = useRoomContext();
+  const [hearts, setHearts] = useState<{ id: number; left: number }[]>([]);
+  function addHeart() {
+    const id = Date.now() + Math.random();
+    setHearts((h) => [...h, { id, left: 70 + Math.random() * 20 }]);
+    setTimeout(() => setHearts((h) => h.filter((x) => x.id !== id)), 3000);
+  }
+  useDataChannel("hearts", () => addHeart());
+  function tapHeart() {
+    addHeart();
+    room.localParticipant.publishData(new TextEncoder().encode("heart"), { topic: "hearts", reliable: false });
+  }
+  return (
+    <>
+      <style>{`@keyframes floatUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-300px); opacity: 0; } }`}</style>
+      {hearts.map((h) => (
+        <span key={h.id} style={{ position: "absolute", bottom: 160, left: h.left + "%", fontSize: 32, zIndex: 10, animation: "floatUp 3s ease-out forwards", pointerEvents: "none" }}>❤️</span>
+      ))}
+      <button onClick={tapHeart} style={{ position: "absolute", right: 14, bottom: 90, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>❤️</button>
+    </>
   );
 } 
 export default function LiveTestPage() {
@@ -86,6 +109,7 @@ export default function LiveTestPage() {
         <Stage />
         <ChatBox />
         <TopBar/>
+        <Hearts/>
         <RoomAudioRenderer />
         {isHost && <ControlBar />}
       </LiveKitRoom>
