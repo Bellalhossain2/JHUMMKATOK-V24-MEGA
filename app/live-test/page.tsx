@@ -126,16 +126,16 @@ function FollowBtn() {
   const [done, setDone] = useState(false);
   const [count, setCount] = useState(0);
   useDataChannel("follow", (m) => {
-    setMsg(new TextDecoder().decode(m.payload) + " followed you! ❤️");
+        const p = new TextDecoder().decode(m.payload).split("|"); 
+    setMsg(p[0] + (p[1] == "-1" ? " unfollowed" : " followed you!")); 
     setTimeout(() => setMsg(""), 3000);
-    setCount((c)=>c+1);
+    setCount((c)=>c+Number(p[1]));
   });
   function tap() {
-    if (done) return;
-    setDone(true);
-    setCount((c)=>c+1);
+    setDone(!done);
+    setCount((c) => c + (done ? -1 : 1)); 
     const name = room.localParticipant.name || "Viewer";
-    room.localParticipant.publishData(new TextEncoder().encode(name), { topic: "follow", reliable: true });
+    room.localParticipant.publishData(new TextEncoder().encode(name + "|" + (done ? -1 : 1)); , { topic: "follow", reliable: true });
   }
   return (<>
     {msg && <div style={{ position: "absolute", top: "25%", left: 0, right: 0, textAlign: "center", zIndex: 20, color: "white", fontSize: 24, fontWeight: "bold", textShadow: "0 2px 8px black" }}>{msg}</div>}
