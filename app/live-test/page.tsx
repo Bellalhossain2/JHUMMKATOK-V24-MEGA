@@ -136,7 +136,7 @@ function FollowBtn() {
   }
   return (<>
     {msg && <div style={{ position: "absolute", top: "25%", left: 0, right: 0, textAlign: "center", zIndex: 20, color: "white", fontSize: 24, fontWeight: "bold", textShadow: "0 2px 8px black" }}>{msg}</div>}
-    <button onClick={tap} style={{ position: "absolute", right: 14, bottom: 110, zIndex: 10, background: done ? "#555" : "#e91e63", color: "white", border: "none", borderRadius: 999, padding: "12px 16px", fontWeight: "bold" }}>{done ? "Following ✓" : "❤️ Follow"}</button>
+    <button onClick={tap} style={{ position: "absolute", right: 14, top: 110, zIndex: 10, background: done ? "#555" : "#e91e63", color: "white", border: "none", borderRadius: 999, padding: "12px 16px", fontWeight: "bold" }}>{done ? "Following ✓" : "❤️ Follow"}</button>
   </>);
 } 
 function LiveBadge() {
