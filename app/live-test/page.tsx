@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState,useEffect,useRef } from "react";
 import { LiveKitRoom, RoomAudioRenderer, useTracks, ParticipantTile, ControlBar, useChat,useParticipants,useRoomContext,useDataChannel } from "@livekit/components-react";
 import "@livekit/components-styles";
 import { Track } from "livekit-client";
@@ -81,6 +81,20 @@ function Gift() {
     {gift && <div style={{ position: "absolute", top: "35%", left: 0, right: 0, textAlign: "center", zIndex: 20, fontSize: 80 }}>🎁<div style={{ fontSize: 20, color: "white", fontWeight: "bold", textShadow: "0 2px 8px black" }}>{gift} sent a gift!</div></div>}
     <button onClick={tapGift} style={{ position: "absolute", right: 70, bottom: 90, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>🎁</button>
   </>);
+}
+function JoinToast() {
+  const participants = useParticipants();
+  const [msg, setMsg] = useState("");
+  const seen = useRef<string[] | null>(null);
+  useEffect(() => {
+    const ids = participants.map((p) => p.identity);
+    if (seen.current === null) { seen.current = ids; return; }
+    const joined = participants.find((p) => !seen.current!.includes(p.identity));
+    seen.current = ids;
+    if (joined) { setMsg((joined.name || "Viewer") + " joined 👋"); setTimeout(() => setMsg(""), 3000); }
+  }, [participants]);
+  if (!msg) return null;
+  return <div style={{ position: "absolute", top: 52, left: 10, zIndex: 20, background: "rgba(0,0,0,0.65)", color: "white", padding: "7px 14px", borderRadius: 20, fontSize: 14 }}>{msg}</div>;
 } 
 function LiveBadge() {
   const participants = useParticipants();
@@ -134,6 +148,7 @@ export default function LiveTestPage() {
         <Hearts/>
         <LiveBadge/>
         <Gift/>
+        <JoinToast/>
         <RoomAudioRenderer />
         {isHost && <ControlBar />}
       </LiveKitRoom>
