@@ -66,6 +66,21 @@ function Hearts() {
       <button onClick={tapHeart} style={{ position: "absolute", right: 14, bottom: 90, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>❤️</button>
     </>
   );
+}
+function Gift() {
+  const room = useRoomContext();
+  const [gift, setGift] = useState("");
+  function show(name: string) { setGift(name); setTimeout(() => setGift(""), 3000); }
+  useDataChannel("gift", (msg) => show(new TextDecoder().decode(msg.payload)));
+  function tapGift() {
+    const name = room.localParticipant.name || "Viewer";
+    show(name);
+    room.localParticipant.publishData(new TextEncoder().encode(name), { topic: "gift", reliable: true });
+  }
+  return (<>
+    {gift && <div style={{ position: "absolute", top: "35%", left: 0, right: 0, textAlign: "center", zIndex: 20, fontSize: 80 }}>🎁<div style={{ fontSize: 20, color: "white", fontWeight: "bold", textShadow: "0 2px 8px black" }}>{gift} sent a gift!</div></div>}
+    <button onClick={tapGift} style={{ position: "absolute", right: 70, bottom: 90, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>🎁</button>
+  </>);
 } 
 function LiveBadge() {
   const participants = useParticipants();
@@ -118,6 +133,7 @@ export default function LiveTestPage() {
         <TopBar/>
         <Hearts/>
         <LiveBadge/>
+        <Gift/>
         <RoomAudioRenderer />
         {isHost && <ControlBar />}
       </LiveKitRoom>
