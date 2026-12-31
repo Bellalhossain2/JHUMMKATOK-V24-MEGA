@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { LiveKitRoom, RoomAudioRenderer, useTracks, ParticipantTile, ControlBar } from "@livekit/components-react";
+import { LiveKitRoom, RoomAudioRenderer, useTracks, ParticipantTile, ControlBar, useChat } from "@livekit/components-react";
 import "@livekit/components-styles";
 import { Track } from "livekit-client";
 
@@ -11,6 +11,26 @@ function Stage() {
       {tracks.map((t) => (
         <ParticipantTile key={t.participant.identity} trackRef={t} style={{ flex: 1 }} />
       ))}
+    </div>
+  );
+}
+
+function ChatBox() {
+  const { chatMessages, send } = useChat();
+  const [text, setText] = useState("");
+  return (
+    <div style={{ position: "absolute", left: 10, bottom: 80, width: 300, maxWidth: "85vw", zIndex: 10 }}>
+      <div style={{ maxHeight: 180, overflowY: "auto", marginBottom: 8 }}>
+        {chatMessages.map((m, i) => (
+          <p key={i} style={{ margin: "4px 0", color: "white", textShadow: "0 1px 3px black", fontSize: 14 }}>
+            <b>{m.from?.name || "Viewer"}:</b> {m.message}
+          </p>
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: 6 }}>
+        <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && text.trim()) { send(text); setText(""); } }} placeholder="Type message..." style={{ flex: 1, padding: "8px 10px", borderRadius: 20, border: "none" }} />
+        <button onClick={() => { if (text.trim()) { send(text); setText(""); } }} style={{ padding: "8px 14px", borderRadius: 20, border: "none" }}>Send</button>
+      </div>
     </div>
   );
 }
@@ -51,10 +71,11 @@ export default function LiveTestPage() {
   }
 
   return (
-    <div data-lk-theme="default" style={{ height: "100vh" }}>
+    <div data-lk-theme="default" style={{ height: "100vh", position: "relative" }}>
       {roomLink && <p style={{ margin: 8 }}>Share: {roomLink}</p>}
       <LiveKitRoom token={token} serverUrl={process.env.NEXT_PUBLIC_LIVEKIT_URL} connect audio={isHost} video={isHost} onDisconnected={() => setToken("")}>
         <Stage />
+        <ChatBox />
         <RoomAudioRenderer />
         {isHost && <ControlBar />}
       </LiveKitRoom>
