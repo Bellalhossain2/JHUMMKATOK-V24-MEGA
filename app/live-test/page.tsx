@@ -89,7 +89,7 @@ function JoinToast() {
   useEffect(() => {
     const ids = participants.map((p) => p.identity);
     if (seen.current === null) { seen.current = ids; return; }
-    const joined = participants.find((p) => !seen.current!.includes(p.identity));
+    const joined = participants.find((p) => !seen.current!.includes(p.identity) && !p.identity.startsWith("host-")); 
     seen.current = ids;
     if (joined) { setMsg((joined.name || "Viewer") + " joined 👋"); setTimeout(() => setMsg(""), 6000); }
   }, [participants]);
