@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 export default function LivePage() {
   const [rooms, setRooms] = useState<any[]>([]);
   useEffect(() => {
-    const load = () => fetch("/api/live-rooms").then(r => r.json()).then(d => setRooms(Array.isArray(d) ? d : []));
+    const load = () => fetch("/api/live-rooms",{cache:"no-store"}).then(r => r.json()).then(d => setRooms(Array.isArray(d) ? d : []));
     load();
     const t = setInterval(load, 5000);
     return () => clearInterval(t);
