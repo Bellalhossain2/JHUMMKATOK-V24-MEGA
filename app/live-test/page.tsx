@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { LiveKitRoom, RoomAudioRenderer, useTracks, ParticipantTile, ControlBar, useChat } from "@livekit/components-react";
+import { LiveKitRoom, RoomAudioRenderer, useTracks, ParticipantTile, ControlBar, useChat,useParticipants,useRoomContext } from "@livekit/components-react";
 import "@livekit/components-styles";
 import { Track } from "livekit-client";
 
@@ -34,7 +34,16 @@ function ChatBox() {
     </div>
   );
 }
-
+function TopBar() {
+  const participants = useParticipants();
+  const room = useRoomContext();
+  return (
+    <div style={{ position: "absolute", top: 10, right: 10, zIndex: 10, display: "flex", gap: 8, alignItems: "center" }}>
+      <span style={{ background: "rgba(0,0,0,0.6)", color: "white", padding: "6px 12px", borderRadius: 20, fontSize: 14 }}>👁 {participants.length} watching</span>
+      <button onClick={() => room.disconnect()} style={{ background: "red", color: "white", padding: "6px 14px", borderRadius: 20, border: "none" }}>Leave</button>
+    </div>
+  );
+} 
 export default function LiveTestPage() {
   const [token, setToken] = useState("");
   const [isHost, setIsHost] = useState(false);
@@ -76,6 +85,7 @@ export default function LiveTestPage() {
       <LiveKitRoom token={token} serverUrl={process.env.NEXT_PUBLIC_LIVEKIT_URL} connect audio={isHost} video={isHost} onDisconnected={() => setToken("")}>
         <Stage />
         <ChatBox />
+        <TopBar/>
         <RoomAudioRenderer />
         {isHost && <ControlBar />}
       </LiveKitRoom>
