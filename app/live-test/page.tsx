@@ -67,6 +67,13 @@ function Hearts() {
     </>
   );
 } 
+function LiveBadge() {
+  const participants = useParticipants();
+  const host = participants.find((p) => p.identity.startsWith("host-"));
+  return (
+        <div style={{ position: "absolute", top: 10, left: 10, zIndex: 10, display: "flex", gap: 8, alignItems: "center" }}><span style={{ background: "red", color: "white", padding: "5px 10px", borderRadius: 6, fontWeight: "bold", fontSize: 13 }}>🔴 LIVE</span><span style={{ background: "rgba(0,0,0,0.6)", color: "white", padding: "5px 12px", borderRadius: 20, fontSize: 14 }}>{host?.name || "Host"}</span></div> 
+  );
+} 
 export default function LiveTestPage() {
   const [token, setToken] = useState("");
   const [isHost, setIsHost] = useState(false);
@@ -110,6 +117,7 @@ export default function LiveTestPage() {
         <ChatBox />
         <TopBar/>
         <Hearts/>
+        <LiveBadge/>
         <RoomAudioRenderer />
         {isHost && <ControlBar />}
       </LiveKitRoom>
