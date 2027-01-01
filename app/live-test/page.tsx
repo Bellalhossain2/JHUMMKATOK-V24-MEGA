@@ -123,7 +123,7 @@ function GiftMenu() {
 function FollowBtn() {
   const room = useRoomContext();
   const [msg, setMsg] = useState("");
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(typeof window!="undefined" && localStorage.getItem("followed")=="1"); 
   const [count, setCount] = useState(0);
   useDataChannel("follow", (m) => {
         const p = new TextDecoder().decode(m.payload).split("|"); 
@@ -133,6 +133,7 @@ function FollowBtn() {
   });
   function tap() {
     setDone(!done);
+    localStorage.setItem("followed", done ? "0" : "1"); 
     setCount((c) => c + (done ? -1 : 1)); 
     const name = room.localParticipant.name || "Viewer";
     room.localParticipant.publishData(new TextEncoder().encode(name + "|" + (done ? -1 : 1)), { topic: "follow", reliable: true });
