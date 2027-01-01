@@ -47,8 +47,10 @@ function TopBar() {
 function Hearts() {
   const room = useRoomContext();
   const [hearts, setHearts] = useState<{ id: number; left: number }[]>([]);
+  const[like,setLike]=useState(0);
   function addHeart() {
     const id = Date.now() + Math.random();
+    setLike((c)=>c+1);
     setHearts((h) => [...h, { id, left: 70 + Math.random() * 20 }]);
     setTimeout(() => setHearts((h) => h.filter((x) => x.id !== id)), 3000);
   }
@@ -63,7 +65,7 @@ function Hearts() {
       {hearts.map((h) => (
         <span key={h.id} style={{ position: "absolute", bottom: 160, left: h.left + "%", fontSize: 32, zIndex: 10, animation: "floatUp 3s ease-out forwards", pointerEvents: "none" }}>❤️</span>
       ))}
-      <button onClick={tapHeart} style={{ position: "absolute", right: 14, bottom: 90, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>❤️</button>
+      <button onClick={tapHeart} style={{ position: "absolute", right: 14, bottom: 90, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>❤️{like}</button>
     </>
   );
 }
