@@ -136,12 +136,12 @@ function FollowBtn() {
         const p = new TextDecoder().decode(m.payload).split("|"); 
     setMsg(p[0] + (p[1] == "-1" ? " unfollowed" : " followed you!")); 
     setTimeout(() => setMsg(""), 3000);
-    setCount((c)=>c+Number(p[1]));
+    setCount((c)=> Math.max(0,c+Number(p[1])));
   });
   function tap() {
     setDone(!done);
     localStorage.setItem("followed", done ? "0" : "1"); 
-    setCount((c) => c + (done ? -1 : 1)); 
+    setCount((c) => Math.max(0,c + (done ? -1 : 1))); 
     const name = room.localParticipant.name || "Viewer";
     room.localParticipant.publishData(new TextEncoder().encode(name + "|" + (done ? -1 : 1)), { topic: "follow", reliable: true });
   }
