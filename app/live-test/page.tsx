@@ -131,7 +131,7 @@ function FollowBtn() {
   const room = useRoomContext();
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState(typeof window!="undefined" && localStorage.getItem("followed")=="1"); 
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(done?1:0);
   useDataChannel("follow", (m) => {
         const p = new TextDecoder().decode(m.payload).split("|"); 
     setMsg(p[0] + (p[1] == "-1" ? " unfollowed" : " followed you!")); 
