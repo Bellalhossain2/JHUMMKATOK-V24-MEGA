@@ -108,7 +108,7 @@ function GiftMenu() {
   const [msg, setMsg] = useState("");
   const [open, setOpen] = useState(false);
    const [count, setCount] = useState(0); 
-  function show(text: string) { setMsg(text); setCount((c)=>c+1); setTimeout(() => setMsg(""), 3000); }
+  function show(text: string) { setMsg(text); setCount((c)=>c+1); setTimeout(() => setMsg(""), 6000); }
   useDataChannel("gift2", (m) => show(new TextDecoder().decode(m.payload)));
   function send(emoji: string) {
     const name = room.localParticipant.name || "Viewer";
