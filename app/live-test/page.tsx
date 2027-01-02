@@ -109,7 +109,8 @@ function GiftMenu() {
   const [open, setOpen] = useState(false);
 const [coins,setCoins]=useState(()=>Number(localStorage.getItem("coins")||1000));
   const [username,setUsername]=useState(()=>localStorage.getItem("username")||"Guest");
-const [avatar,setAvatar]=useState(()=>localStorage.getItem("avatar")||"");
+  const shrink=(src)=>new Promise(res=>{if(!src)return res("");const i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(i,0,0,64,64);res(c.toDataURL("image/jpeg",.7))};i.onerror=()=>res("");i.src=src}); 
+  const [avatar,setAvatar]=useState(()=>localStorage.getItem("avatar")||"");
   useEffect(()=>{localStorage.setItem("username",username)},[username]);
 useEffect(()=>{if(avatar)localStorage.setItem("avatar",avatar)},[avatar]); 
   useEffect(()=>{localStorage.setItem("coins",String(coins))},[coins]); 
@@ -118,11 +119,11 @@ useEffect(()=>{if(avatar)localStorage.setItem("avatar",avatar)},[avatar]);
 useEffect(()=>{localStorage.setItem("earned",String(earned))},[earned]); 
   function show(text: string) { setMsg(text); setCount((c)=>c+1); setTimeout(() => setMsg(""), 6000); }
   useDataChannel("gift2",(m)=>{const t=new TextDecoder().decode(m.payload);show(t);setEarned(v=>v+(gifts.indexOf(t.split("|")[0])+1)*10);}); 
-  function send(emoji: string) {
+  async function send(emoji: string) {
     const price=(gifts.indexOf(emoji)+1)*10;
     if(coins<price)return; setCoins(coins-price);
     const name = username;
-    const text = emoji + "|" + name + "|" + avatar;
+    const text = emoji + "|" + name + "|" + await shrink(avatar);
     show(text); setOpen(false);
     room.localParticipant.publishData(new TextEncoder().encode(text), { topic: "gift2", reliable: true });
   }
