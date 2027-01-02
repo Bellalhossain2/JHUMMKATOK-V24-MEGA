@@ -70,7 +70,7 @@ function Hearts() {
         <span key={h.id} style={{ position: "absolute", bottom: 160, left: h.left + "%", fontSize: 32, zIndex: 10, animation: "floatUp 3s ease-out forwards", pointerEvents: "none" }}>❤️</span>
       ))}
       <button onClick={tapHeart} style={{ position: "absolute", right: 14, bottom: 90, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>❤️{like}</button>
-       <button onClick={tapShare} style={{ position: "absolute", right: 126, bottom: 90, zIndex: 10, fontSize: 13, color:"#fff", background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>Share</button>
+       <button onClick={tapShare} style={{ position: "absolute", right: 14, bottom: 150, zIndex: 10, fontSize: 13, color:"#fff", background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>Share</button>
     </>
   );
 }
