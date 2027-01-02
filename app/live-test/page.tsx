@@ -18,17 +18,19 @@ function Stage() {
 function ChatBox() {
   const { chatMessages, send } = useChat();
   const [text, setText] = useState("");
+  const shrink=(src:string)=>new Promise<string>(res=>{if(!src)return res("");const i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d")?.drawImage(i,0,0,64,64);res(c.toDataURL("image/jpeg",.7))};i.onerror=()=>res("");i.src=src});
+const sendChat=async()=>{if(!text.trim())return;const u=localStorage.getItem("username")||"Guest";const a=localStorage.getItem("avatar")||"";await send(u+"|"+await shrink(a)+"|"+text);setText("")}; 
   return (
     <div style={{ position: "absolute", left: 10, bottom: 80, width: 300, maxWidth: "85vw", zIndex: 10 }}>
       <div style={{ maxHeight: 180,display:"flex",flexDirection:"column-reverse", overflowY: "auto", marginBottom: 8 }}>
         {[...chatMessages].reverse().map((m, i) => (
           <p key={i} style={{ margin: "4px 0", color: "white", textShadow: "0 1px 3px black", fontSize: 14 }}>
-            <b>{m.from?.name || "Viewer"}:</b> {m.message}
+{(()=>{const p=m.message.split("|");return <>{p[1]&&<img src={p[1]} style={{width:26,height:26,borderRadius:"50%",objectFit:"cover",verticalAlign:"middle",marginRight:5}}/>}<b>{p[0]||"Viewer"}:</b> {p.slice(2).join("|")}</>})()} 
           </p>
         ))}
       </div>
-      <div style={{ display: "flex", gap: 6 }}>
-        <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && text.trim()) { send(text); setText(""); } }} placeholder="Type message..." style={{ flex: 1, padding: "8px 10px", borderRadius: 20, border: "none" }} />
+      <div style={{display: "flex", gap:6}}>
+<input value={text} onChange={(e)=>setText(e.target.value)} onKeyDown={(e)=>{if(e.key==="Enter")sendChat()}} placeholder="Say something..." style={{flex:1,padding:"10px 14px",borderRadius:20,border:"none",background:"rgba(0,0,0,.5)",color:"#fff"}}/> 
         <button onClick={() => { if (text.trim()) { send(text); setText(""); } }} style={{ padding: "8px 14px", borderRadius: 20, border: "none" }}>Send</button>
       </div>
     </div>
