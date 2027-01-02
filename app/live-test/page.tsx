@@ -86,7 +86,7 @@ function Gift() {
   }
   return (<>
     {gift && <div style={{ position: "absolute", top: "35%", left: 0, right: 0, textAlign: "center", zIndex: 20, fontSize: 80 }}>🎁<div style={{ fontSize: 20, color: "white", fontWeight: "bold", textShadow: "0 2px 8px black" }}>{gift} sent a gift!</div></div>}
-    <button onClick={tapGift} style={{ position: "absolute", right: 70, bottom: 90, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>🎁</button>
+    <button onClick={tapGift} style={{ position: "absolute", right: 14, bottom: 210, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>🎁</button>
   </>);
 }
 function JoinToast() {
