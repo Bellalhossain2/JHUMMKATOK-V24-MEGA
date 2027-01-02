@@ -108,7 +108,8 @@ function GiftMenu() {
   const [msg, setMsg] = useState("");
   const [open, setOpen] = useState(false);
   const [coins,setCoins]=useState(1000);
-   const [count, setCount] = useState(0); 
+  useEffect(()=>{localStorage.setItem("coins",String(coins))},[coins]); 
+  const [count, setCount] = useState(0); 
   function show(text: string) { setMsg(text); setCount((c)=>c+1); setTimeout(() => setMsg(""), 6000); }
   useDataChannel("gift2", (m) => show(new TextDecoder().decode(m.payload)));
   function send(emoji: string) {
@@ -122,7 +123,7 @@ function GiftMenu() {
   const parts = msg.split("|");
   const gifts = ["🌹","🚗","👑","🎁","💎","🚀","🏰","🦁","🔥","💖","🕊️","🍰","🎂","🎈","🎉","🎊","💐","😀","😜","😧","🤣","😭","😢","💔","😿","🏍️","💍","🎯","🤳","📱","🎓","💸","🤑","🐎"];
   return (<>
-    <div style={{position:"absolute",right:14,bottom:258,zIndex:20,background:"rgba(0,0,0,.6)",color:"#fff",padding:"4px 8px",borderRadius:20,fontSize:13}}>🪙 {coins}</div> 
+    <div onClick={()=>setCoins(coins+1000)} style={{position:"absolute",right:14,bottom:258,zIndex:20,background:"rgba(0,0,0,.6)",color:"#fff",padding:"4px 8px",borderRadius:20,fontSize:13}}>🪙 {coins}</div> 
     {count > 0 && <div style={{ position: "absolute", left: 14, top: 110, zIndex: 20, background: "rgba(0,0,0,0.6)", color: "white", borderRadius: 999, padding: "6px 14px", fontWeight: "bold" }}>🎁 x {count}</div>} 
     {msg && <div style={{ position: "absolute", top: "35%", left: 0, right: 0, textAlign: "center", zIndex: 20, fontSize: 90 }}>{parts[0]}<div style={{ fontSize: 20, color: "white", fontWeight: "bold", textShadow: "0 2px 8px black" }}>{parts[1]} sent a gift!</div></div>}
     {open && <div style={{ position: "absolute", right: 14, bottom: 270, zIndex: 20, background: "rgba(0,0,0,0.85)", borderRadius: 16, padding: 12, display: "grid", gridTemplateColumns: "repeat(5, 52px)", gap: 8 }}>
