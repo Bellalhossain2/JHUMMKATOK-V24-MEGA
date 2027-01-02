@@ -107,7 +107,11 @@ function GiftMenu() {
   const room = useRoomContext();
   const [msg, setMsg] = useState("");
   const [open, setOpen] = useState(false);
-const [coins,setCoins]=useState(()=>Number(localStorage.getItem("coins")||1000)); 
+const [coins,setCoins]=useState(()=>Number(localStorage.getItem("coins")||1000));
+  const [username,setUsername]=useState(()=>localStorage.getItem("username")||"Guest");
+const [avatar,setAvatar]=useState(()=>localStorage.getItem("avatar")||"");
+  useEffect(()=>{localStorage.setItem("username",username)},[username]);
+useEffect(()=>{if(avatar)localStorage.setItem("avatar",avatar)},[avatar]); 
   useEffect(()=>{localStorage.setItem("coins",String(coins))},[coins]); 
   const [count, setCount] = useState(0);
   const [earned,setEarned]=useState(()=>Number(localStorage.getItem("earned")||0));
@@ -117,7 +121,7 @@ useEffect(()=>{localStorage.setItem("earned",String(earned))},[earned]);
   function send(emoji: string) {
     const price=(gifts.indexOf(emoji)+1)*10;
     if(coins<price)return; setCoins(coins-price);
-    const name = room.localParticipant.name || "Viewer";
+    const name = username;
     const text = emoji + "|" + name;
     show(text); setOpen(false);
     room.localParticipant.publishData(new TextEncoder().encode(text), { topic: "gift2", reliable: true });
@@ -125,6 +129,7 @@ useEffect(()=>{localStorage.setItem("earned",String(earned))},[earned]);
   const parts = msg.split("|");
   const gifts = ["🌹","🚗","👑","🎁","💎","🚀","🏰","🦁","🔥","💖","🕊️","🍰","🎂","🎈","🎉","🎊","💐","😀","😜","😧","🤣","😭","😢","💔","😿","🏍️","💍","🎯","🤳","📱","🎓","💸","🤑","🐎"];
   return (<>
+    <label style={{position:"absolute",left:14,top:190,zIndex:20,background:"rgba(0,0,0,.6)",color:"#fff",padding:"4px 10px 4px 4px",borderRadius:30,fontSize:14,display:"flex",alignItems:"center",gap:6,cursor:"pointer"}}>{avatar?<img src={avatar} style={{width:34,height:34,borderRadius:"50%",objectFit:"cover"}}/>:<span style={{fontSize:26}}>👤</span>}<span onClick={(e)=>{e.preventDefault();const n=prompt("Username",username);if(n)setUsername(n)}}>{username} ✏️</span><input type="file" accept="image/*" style={{display:"none"}} onChange={(e)=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>setAvatar(String(r.result));r.readAsDataURL(f)}}/></label> 
     <div style={{position:"absolute",left:14,top:150,zIndex:20,background:"rgba(0,0,0,.6)",color:"#fff",padding:"4px 8px",borderRadius:20,fontSize:13}}>💰 Earned {earned}</div> 
     <div onClick={()=>setCoins(coins+1000)} style={{position:"absolute",right:14,bottom:258,zIndex:20,background:"rgba(0,0,0,.6)",color:"#fff",padding:"4px 8px",borderRadius:20,fontSize:13}}>🪙 {coins}</div> 
     {count > 0 && <div style={{ position: "absolute", left: 14, top: 110, zIndex: 20, background: "rgba(0,0,0,0.6)", color: "white", borderRadius: 999, padding: "6px 14px", fontWeight: "bold" }}>🎁 x {count}</div>} 
