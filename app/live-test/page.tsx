@@ -122,7 +122,7 @@ useEffect(()=>{localStorage.setItem("earned",String(earned))},[earned]);
     const price=(gifts.indexOf(emoji)+1)*10;
     if(coins<price)return; setCoins(coins-price);
     const name = username;
-    const text = emoji + "|" + name;
+    const text = emoji + "|" + name + "|" + avatar;
     show(text); setOpen(false);
     room.localParticipant.publishData(new TextEncoder().encode(text), { topic: "gift2", reliable: true });
   }
@@ -133,7 +133,7 @@ useEffect(()=>{localStorage.setItem("earned",String(earned))},[earned]);
     <div style={{position:"absolute",left:14,top:150,zIndex:20,background:"rgba(0,0,0,.6)",color:"#fff",padding:"4px 8px",borderRadius:20,fontSize:13}}>💰 Earned {earned}</div> 
     <div onClick={()=>setCoins(coins+1000)} style={{position:"absolute",right:14,bottom:258,zIndex:20,background:"rgba(0,0,0,.6)",color:"#fff",padding:"4px 8px",borderRadius:20,fontSize:13}}>🪙 {coins}</div> 
     {count > 0 && <div style={{ position: "absolute", left: 14, top: 110, zIndex: 20, background: "rgba(0,0,0,0.6)", color: "white", borderRadius: 999, padding: "6px 14px", fontWeight: "bold" }}>🎁 x {count}</div>} 
-    {msg && <div style={{ position: "absolute", top: "35%", left: 0, right: 0, textAlign: "center", zIndex: 20, fontSize: 90 }}>{parts[0]}<div style={{ fontSize: 20, color: "white", fontWeight: "bold", textShadow: "0 2px 8px black" }}>{parts[1]} sent a gift!</div></div>}
+    {msg && <div style={{ position: "absolute", top: "35%", left: 0, right: 0, textAlign: "center", zIndex: 20, fontSize: 90 }}>{parts[0]}<div style={{ fontSize: 20, color: "white", fontWeight: "bold", textShadow: "0 2px 8px black" }}>{parts[2]&&<img src={parts[2]} style={{width:36,height:36,borderRadius:"50%",objectFit:"cover",verticalAlign:"middle",marginRight:6}}/>} {parts[1]} sent a gift!</div></div>}
     {open && <div style={{ position: "absolute", right: 14, bottom: 270, zIndex: 20, background: "rgba(0,0,0,0.85)", borderRadius: 16, padding: 12, display: "grid", gridTemplateColumns: "repeat(5, 52px)", gap: 8 }}>
       {gifts.map((g,i) => <button key={g} onClick={() => send(g)} style={{ fontSize: 34, background: "rgba(255,255,255,0.12)", border: "none", borderRadius: 12, height: 52 }}>{g}<div style={{fontSize:11,color:"#fff"}}>🪙{(i+1)*10}</div> </button>)}
     </div>}
