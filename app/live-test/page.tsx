@@ -20,8 +20,8 @@ function ChatBox() {
   const [text, setText] = useState("");
   return (
     <div style={{ position: "absolute", left: 10, bottom: 80, width: 300, maxWidth: "85vw", zIndex: 10 }}>
-      <div style={{ maxHeight: 180, overflowY: "auto", marginBottom: 8 }}>
-        {chatMessages.map((m, i) => (
+      <div style={{ maxHeight: 180,display:"flex",flexDirection:"column-reverse", overflowY: "auto", marginBottom: 8 }}>
+        {[...chatMessages].reverse().map((m, i) => (
           <p key={i} style={{ margin: "4px 0", color: "white", textShadow: "0 1px 3px black", fontSize: 14 }}>
             <b>{m.from?.name || "Viewer"}:</b> {m.message}
           </p>
