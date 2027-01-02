@@ -126,7 +126,7 @@ function GiftMenu() {
     {count > 0 && <div style={{ position: "absolute", left: 14, top: 110, zIndex: 20, background: "rgba(0,0,0,0.6)", color: "white", borderRadius: 999, padding: "6px 14px", fontWeight: "bold" }}>🎁 x {count}</div>} 
     {msg && <div style={{ position: "absolute", top: "35%", left: 0, right: 0, textAlign: "center", zIndex: 20, fontSize: 90 }}>{parts[0]}<div style={{ fontSize: 20, color: "white", fontWeight: "bold", textShadow: "0 2px 8px black" }}>{parts[1]} sent a gift!</div></div>}
     {open && <div style={{ position: "absolute", right: 14, bottom: 270, zIndex: 20, background: "rgba(0,0,0,0.85)", borderRadius: 16, padding: 12, display: "grid", gridTemplateColumns: "repeat(5, 52px)", gap: 8 }}>
-      {gifts.map((g) => <button key={g} onClick={() => send(g)} style={{ fontSize: 34, background: "rgba(255,255,255,0.12)", border: "none", borderRadius: 12, height: 52 }}>{g}</button>)}
+      {gifts.map((g,i) => <button key={g} onClick={() => send(g)} style={{ fontSize: 34, background: "rgba(255,255,255,0.12)", border: "none", borderRadius: 12, height: 52 }}>{g}<div style={{fontSize:11,color:"#fff"}}>🪙{(i+1)*10}</div> </button>)}
     </div>}
     <button onClick={() => setOpen(!open)} style={{ position: "absolute", right: 14, bottom: 210, zIndex: 10, fontSize: 26, background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 52, height: 52 }}>🎁</button>
   </>);
