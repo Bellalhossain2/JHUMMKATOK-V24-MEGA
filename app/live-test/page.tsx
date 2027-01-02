@@ -18,8 +18,9 @@ function Stage() {
 function ChatBox() {
   const { chatMessages, send } = useChat();
   const [text, setText] = useState("");
-  const shrink=(src:string)=>new Promise<string>(res=>{if(!src)return res("");const i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d")?.drawImage(i,0,0,64,64);res(c.toDataURL("image/jpeg",.7))};i.onerror=()=>res("");i.src=src});
-const sendChat=async()=>{if(!text.trim())return;const u=localStorage.getItem("username")||"Guest";const a=localStorage.getItem("avatar")||"";await send(u+"|"+await shrink(a)+"|"+text);setText("")}; 
+const shrink=(src:string)=>new Promise<string>(res=>{if(!src)return res("");const i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d")?.drawImage(i,0,0,64,64);res(c.toDataURL("image/jpeg",.7))};i.onerror=()=>res("");i.src=src}); 
+ const sendChat=async()=>{if(!text.trim())return;const u=localStorage.getItem("username")||"Guest";
+  const a=localStorage.getItem("avatar")||"";await send(u+"|"+await shrink(a)+"|"+text);setText("")}; 
   return (
     <div style={{ position: "absolute", left: 10, bottom: 80, width: 300, maxWidth: "85vw", zIndex: 10 }}>
       <div style={{ maxHeight: 180,display:"flex",flexDirection:"column-reverse", overflowY: "auto", marginBottom: 8 }}>
@@ -29,9 +30,9 @@ const sendChat=async()=>{if(!text.trim())return;const u=localStorage.getItem("us
           </p>
         ))}
       </div>
-      <div style={{display: "flex", gap:6}}>
+      <div style={{display:"flex",gap:6}}>
 <input value={text} onChange={(e)=>setText(e.target.value)} onKeyDown={(e)=>{if(e.key==="Enter")sendChat()}} placeholder="Say something..." style={{flex:1,padding:"10px 14px",borderRadius:20,border:"none",background:"rgba(0,0,0,.5)",color:"#fff"}}/> 
-        <button onClick={() => { if (text.trim()) { send(text); setText(""); } }} style={{ padding: "8px 14px", borderRadius: 20, border: "none" }}>Send</button>
+<button onClick={sendChat} style={{padding:"8px 14px",borderRadius:20,border:"none",background:"#fe2c55",color:"#fff"}}>Send</button> 
       </div>
     </div>
   );
